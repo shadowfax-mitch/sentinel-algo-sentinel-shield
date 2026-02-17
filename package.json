@@ -1,0 +1,36 @@
+{
+  "name": "sentinel-shield",
+  "version": "0.2.0",
+  "description": "Runtime security for autonomous AI agents — action gates, injection scanning, kill switch, per-session rate limiting, and tamper-proof audit logging.",
+  "main": "src/index.js",
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "security",
+    "ai-safety",
+    "prompt-injection",
+    "rate-limiting",
+    "audit",
+    "kill-switch",
+    "action-gates",
+    "monitoring"
+  ],
+  "author": {
+    "name": "Sentinel Algo",
+    "url": "https://github.com/sentinel-algo"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sentinel-algo/sentinel-shield.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "openclaw": {
+    "extensions": ["./src/index.js"]
+  },
+  "clawhub": {
+    "manifest": "clawhub.json"
+  }
+}

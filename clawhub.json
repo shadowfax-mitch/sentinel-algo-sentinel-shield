@@ -1,0 +1,99 @@
+{
+  "name": "sentinel-shield",
+  "version": "0.2.0",
+  "description": "Runtime security for autonomous AI agents — action gates, injection scanning, kill switch, per-session rate limiting, and tamper-proof audit logging.",
+  "author": {
+    "name": "Sentinel Algo",
+    "url": "https://github.com/sentinel-algo"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/sentinel-algo/sentinel-shield",
+  "tags": [
+    "security",
+    "ai-safety",
+    "monitoring",
+    "audit",
+    "prompt-injection",
+    "rate-limiting",
+    "kill-switch",
+    "action-gates"
+  ],
+  "entry": "src/index.js",
+  "type": "openclaw-plugin",
+  "openclaw": {
+    "minVersion": "0.1.0",
+    "type": "plugin",
+    "extensions": ["./src/index.js"],
+    "configSchema": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "profile": {
+          "type": "string",
+          "enum": ["minimal", "balanced", "paranoid"],
+          "default": "balanced",
+          "description": "Security profile controlling which checks are active"
+        },
+        "killPhrase": {
+          "type": "string",
+          "default": "SENTINEL STOP",
+          "description": "Phrase that triggers immediate emergency shutdown"
+        },
+        "passphrase": {
+          "type": "string",
+          "description": "Optional challenge-response passphrase for identity verification"
+        },
+        "telegramChatId": {
+          "type": "string",
+          "description": "Telegram chat ID for real-time security notifications"
+        },
+        "telegramBotToken": {
+          "type": "string",
+          "description": "Override bot token (falls back to OpenClaw's configured Telegram token)"
+        },
+        "rateLimit": {
+          "type": "object",
+          "description": "Per-session rate limiting configuration (v0.2+)",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true,
+              "description": "Enable or disable rate limiting"
+            },
+            "maxCalls": {
+              "type": "number",
+              "default": 50,
+              "description": "Maximum number of tool calls allowed per session within the window"
+            },
+            "windowSec": {
+              "type": "number",
+              "default": 60,
+              "description": "Sliding window duration in seconds"
+            }
+          }
+        },
+        "auditLog": {
+          "type": "object",
+          "description": "Audit logger configuration",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Path to the audit log file"
+            }
+          }
+        },
+        "approval": {
+          "type": "object",
+          "description": "Approval queue configuration",
+          "properties": {
+            "timeoutMs": {
+              "type": "number",
+              "default": 60000,
+              "description": "Milliseconds to wait for approval before auto-denying"
+            }
+          }
+        }
+      }
+    }
+  }
+}

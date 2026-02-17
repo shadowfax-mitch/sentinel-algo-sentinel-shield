@@ -1,0 +1,10 @@
+{
+  "id": "sentinel-shield",
+  "name": "Sentinel Shield",
+  "description": "Runtime security for autonomous AI agents",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": true
+  }
+}
